@@ -32,8 +32,6 @@ export interface DepthCarouselProps {
   blur?: number;
   duration?: number;
   ease?: string;
-  autoplay?: boolean;
-  autoplayDelay?: number;
   loop?: boolean;
   showControls?: boolean;
   showIndicators?: boolean;
@@ -55,7 +53,6 @@ interface CarouselConfig {
   ease: string;
   loop: boolean;
   cardWidth: number;
-  autoplayDelay: number;
 }
 
 interface DragState {
@@ -89,8 +86,6 @@ const DepthCarousel = ({
   blur = 6,
   duration = 700,
   ease = 'power3.out',
-  autoplay = false,
-  autoplayDelay = 3200,
   loop = true,
   showControls = true,
   showIndicators = true,
@@ -116,8 +111,7 @@ const DepthCarousel = ({
 
   const dragRef = useRef<DragState | null>(null);
   const wheelTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const autoTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const reducedRef = useRef(false);
+  const reducedRef = useRef(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   const [active, setActive] = useState(startIndex);
 
@@ -134,8 +128,7 @@ const DepthCarousel = ({
     duration,
     ease,
     loop,
-    cardWidth,
-    autoplayDelay
+    cardWidth
   };
 
   const layout = useCallback((pos: number) => {
@@ -341,51 +334,6 @@ const DepthCarousel = ({
   );
 
   useEffect(() => {
-    reducedRef.current = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!autoplay || reducedRef.current || count < 2) return;
-    const root = rootRef.current;
-    let hovered = false;
-    let focused = false;
-    const stop = () => {
-      if (autoTimerRef.current) clearInterval(autoTimerRef.current);
-      autoTimerRef.current = null;
-    };
-    const start = () => {
-      stop();
-      autoTimerRef.current = setInterval(
-        () => {
-          if (!hovered && !focused) navigateBy(1);
-        },
-        Math.max(cfgRef.current.autoplayDelay, 600)
-      );
-    };
-    const onEnter = () => {
-      hovered = true;
-    };
-    const onLeave = () => {
-      hovered = false;
-    };
-    const onFocusIn = () => {
-      focused = true;
-    };
-    const onFocusOut = () => {
-      focused = false;
-    };
-    root?.addEventListener('mouseenter', onEnter);
-    root?.addEventListener('mouseleave', onLeave);
-    root?.addEventListener('focusin', onFocusIn);
-    root?.addEventListener('focusout', onFocusOut);
-    start();
-    return () => {
-      stop();
-      root?.removeEventListener('mouseenter', onEnter);
-      root?.removeEventListener('mouseleave', onLeave);
-      root?.removeEventListener('focusin', onFocusIn);
-      root?.removeEventListener('focusout', onFocusOut);
-    };
-  }, [autoplay, autoplayDelay, count, navigateBy]);
-
-  useEffect(() => {
     layout(posRef.current);
   }, [layout, depth, spread, tilt, tiltDirection, visibleCards, falloff, blur, cardWidth, cardHeight, radius, count]);
 
@@ -393,7 +341,6 @@ const DepthCarousel = ({
     () => () => {
       tweenRef.current?.kill();
       if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current);
-      if (autoTimerRef.current) clearInterval(autoTimerRef.current);
     },
     []
   );

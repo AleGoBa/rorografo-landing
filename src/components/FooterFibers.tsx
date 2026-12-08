@@ -13,12 +13,6 @@ export function FooterFibers({ theme }: { theme: 'light' | 'dark' }) {
       <GradientWaves
         {...COLORS[theme]}
         style={undefined}
-        mouseInteraction
-        swellOnClick
-        intro
-        parallaxStrength={0.5}
-        mouseStrength={0.6}
-        paused={false}
       />
     </div>
   );

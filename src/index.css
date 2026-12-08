@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors — Achromatic Editorial System */
+  --color-ink-black: #1a1a1a;
+  --color-charcoal: #262626;
+  --color-graphite: #666666;
+  --color-ash: #999999;
+  --color-fog: #e6e6e6;
+  --color-mist: #f2f2f2;
+  --color-paper: #ffffff;
+  --color-pure-black: #000000;
+
+  /* Typography — Sole Neo-Grotesque Family (Weight 400 Only) */
+  --font-editorial: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Radii */
+  --radius-button: 8px;
+  --radius-image: 12px;
+  --radius-nav: 16px;
+}
+
+@layer base {
+  html {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-family: var(--font-editorial);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-feature-settings: "liga" 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-feature-settings: "liga" 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-feature-settings: "liga" 0;
+  }
+
+  :focus-visible {
+    outline: 1px solid #1a1a1a;
+    outline-offset: 2px;
+  }
+}

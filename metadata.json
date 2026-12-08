@@ -1,0 +1,6 @@
+{
+  "name": "Rorografo",
+  "description": "Diseño gráfico, invitaciones y sublimación con más de 16 años de experiencia. Identidad visual, papelería para eventos y artículos personalizados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

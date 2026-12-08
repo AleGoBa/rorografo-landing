@@ -115,8 +115,8 @@ export function ProjectLightbox({
                     <DepthCarousel
                       items={slides}
                       radius={12}
-                      cardWidth={300}
-                      cardHeight={224}
+                      cardWidth={600}
+                      cardHeight={448}
                       onSlideClick={(index) => setViewing(index)}
                       className="depth-carousel--contain min-h-0!"
                     />

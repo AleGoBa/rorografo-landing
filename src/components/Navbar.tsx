@@ -72,10 +72,10 @@ export function Navbar({ theme, onThemeChange }: NavbarProps) {
               referrerPolicy="no-referrer"
               className="h-7 w-7 shrink-0 rounded-[8px] object-cover"
             />
-            <span>{BRAND.name}</span>
+            <span className="hidden min-[360px]:inline">{BRAND.name}</span>
           </a>
 
-          <nav aria-label="Navegación principal" className="hidden items-center gap-7 md:flex">
+          <nav aria-label="Navegación principal" className="hidden items-center gap-7 lg:flex">
             {CHAPTERS.map((chapter) => (
               <a
                 key={chapter.id}
@@ -97,7 +97,7 @@ export function Navbar({ theme, onThemeChange }: NavbarProps) {
               aria-expanded={menuOpen}
               aria-controls="editorial-index-menu"
               aria-label="Menú de capítulos"
-              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-ink bg-paper text-ink transition-colors duration-150 hover:bg-mist md:hidden"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-ink bg-paper text-ink transition-colors duration-150 hover:bg-mist lg:hidden"
             >
               <AnimatedIcon icon={MenuIcon} size={18} />
             </button>

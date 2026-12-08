@@ -3,6 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Applies the saved light / dark choice before the first paint, so the page never flashes.
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('rorografo-theme');
+        } catch (e) {}
+        var dark =
+          stored === 'dark' ||
+          (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/assets/aistudio/image_e9dc7e0b.png" />
     <title>Rorografo — Diseño, Invitaciones y Sublimación</title>
     <meta

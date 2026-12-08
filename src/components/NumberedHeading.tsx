@@ -20,11 +20,11 @@ export function NumberedHeading({ number, title }: NumberedHeadingProps) {
         whileInView={{ scale: 1, opacity: 1 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#000000] text-[18px] leading-none text-[#ffffff] tabular-nums"
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-badge text-[18px] leading-none text-on-badge tabular-nums"
       >
         {number}
       </motion.span>
-      <h2 className="text-[24px] leading-[1.15] text-[#1a1a1a] md:text-[40px] md:leading-[1.1] [text-wrap:balance]">
+      <h2 className="text-[24px] leading-[1.15] text-ink md:text-[40px] md:leading-[1.1] [text-wrap:balance]">
         {title}
       </h2>
     </motion.div>

@@ -33,70 +33,9 @@ export const BRAND = {
   name: 'Rorografo',
   logo: '/assets/aistudio/image_e9dc7e0b.png',
   disciplines: 'Diseño · Invitaciones · Sublimación',
-  experience: 'Más de 16 años de experiencia',
   whatsappNumber: '524491170043',
   whatsappDisplay: '+52 449 117 0043',
   email: 'rorografo@gmail.com',
-  facebook: 'rorografo',
-  instagram: '@rorografo',
-  tiktok: '@rorografo',
-};
-
-export const BENTO_SPOTLIGHTS: Record<'marca' | 'trayectoria' | 'cotizar', ShowcaseProject> = {
-  marca: {
-    id: 'marca-rorografo',
-    category: 'diseno',
-    categoryLabel: 'Estudio',
-    title: 'Rorografo — Identidad y oficio gráfico',
-    subtitle: 'Más de 16 años creando diseño gráfico, invitaciones y artículos sublimados.',
-    image: '/assets/aistudio/image_e9dc7e0b.png',
-    imageAlt: 'Logotipo oficial de Rorografo sobre fondo azul cobalto',
-    year: '16+ años',
-    scope: 'Estudio independiente',
-    summary:
-      'Trabajo directo con cada cliente para desarrollar soluciones visuales claras, funcionales y hechas con atención al detalle — desde la identidad de una marca hasta invitaciones y piezas personalizadas.',
-    deliverables: [
-      'Atención personalizada directa con el diseñador',
-      'Diseño gráfico, invitaciones y sublimación en un solo lugar',
-      'Entregas locales y coordinación remota con envíos a todo México',
-    ],
-  },
-  trayectoria: {
-    id: 'trayectoria-alcance',
-    category: 'diseno',
-    categoryLabel: 'Alcance',
-    title: '16+ años de experiencia · Local y a distancia',
-    subtitle: 'Proyectos digitales para cualquier ciudad y envíos de material impreso y sublimado.',
-    image: '/src/assets/images/branding_packaging_promo_1796689602063.jpg',
-    imageAlt: 'Muestra de identidad corporativa y empaque promocional diseñado por Rorografo',
-    year: 'Cobertura nacional',
-    scope: 'Remoto y local',
-    summary:
-      'Si necesitas un logotipo, identidad corporativa o invitaciones digitales, trabajamos 100% en línea con revisiones claras. Para artículos sublimados o papelería impresa, coordinamos producción y envío seguro hasta tu ciudad.',
-    deliverables: [
-      'Brief inicial y cotización transparente por WhatsApp o correo',
-      'Revisiones puntuales antes de producir o entregar archivos finales',
-      'Archivos listos para imprenta y digital, o envío de producto terminado',
-    ],
-  },
-  cotizar: {
-    id: 'cotizar-proyecto',
-    category: 'sublimacion',
-    categoryLabel: 'Cotización directa',
-    title: 'Cuéntanos tu idea y le damos forma',
-    subtitle: 'Desde una pieza personalizada hasta la identidad completa de tu negocio.',
-    image: '/src/assets/images/invitations_celebration_set_1796689605029.jpg',
-    imageAlt: 'Muestra de invitaciones impresas y formato digital en móvil',
-    year: 'Respuesta rápida',
-    scope: 'WhatsApp y correo',
-    summary:
-      'Ya sea que tengas una referencia clara o solo una idea inicial, te orientamos en materiales, formatos y tiempos de entrega para que tu proyecto quede exactamente como lo imaginas.',
-    deliverables: [
-      'WhatsApp directo: +52 449 117 0043',
-      'Correo de cotizaciones: rorografo@gmail.com',
-      'Cotizador interactivo integrado al final de la página',
-    ],
-  },
 };
 
 export const CHAPTERS = [

@@ -1,3 +1,6 @@
+import { CopyIcon, SendIcon } from 'lucide-animated';
+import { AnimatedIcon } from './AnimatedIcon';
+import { GradientCta } from './GradientCta';
 import { useEffect, useState } from 'react';
 import {
   BRAND,
@@ -77,11 +80,11 @@ export function QuoteBuilder({
   };
 
   return (
-    <div className="mt-10 grid grid-cols-1 gap-8 rounded-[12px] bg-[#f2f2f2] p-6 md:p-8 lg:grid-cols-12">
+    <div className="mt-10 grid grid-cols-1 gap-8 rounded-[12px] bg-mist p-6 md:p-8 lg:grid-cols-12">
       {/* Left: Configuration & Form */}
-      <div className="flex flex-col gap-6 lg:col-span-7">
+      <div data-reveal-stagger className="flex flex-col gap-6 lg:col-span-7">
         <div className="flex flex-col gap-3">
-          <span className="text-[12px] leading-[1.2] text-[#666666]">
+          <span className="text-[12px] leading-[1.2] text-graphite">
             Servicio principal
           </span>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Servicio principal">
@@ -95,8 +98,8 @@ export function QuoteBuilder({
                   aria-pressed={active}
                   className={`cursor-pointer whitespace-nowrap rounded-[8px] px-4 py-3 text-[16px] leading-[1.25] transition-colors duration-150 ${
                     active
-                      ? 'bg-[#262626] text-[#ffffff]'
-                      : 'border border-[#e6e6e6] bg-[#ffffff] text-[#1a1a1a] hover:border-[#1a1a1a]'
+                      ? 'bg-solid text-on-solid'
+                      : 'border border-fog bg-paper text-ink hover:border-ink'
                   }`}
                 >
                   {QUOTE_OPTIONS[category].label}
@@ -107,7 +110,7 @@ export function QuoteBuilder({
         </div>
 
         <div className="flex flex-col gap-3">
-          <span className="text-[12px] leading-[1.2] text-[#666666]">
+          <span className="text-[12px] leading-[1.2] text-graphite">
             ¿Qué te gustaría cotizar?
           </span>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Piezas a cotizar">
@@ -119,10 +122,10 @@ export function QuoteBuilder({
                   type="button"
                   onClick={() => toggleItem(item)}
                   aria-pressed={active}
-                  className={`cursor-pointer whitespace-nowrap rounded-[8px] px-3 py-2 text-[16px] leading-[1.25] transition-colors duration-150 ${
+                  className={`cursor-pointer whitespace-nowrap rounded-[8px] px-4 py-3 text-[16px] leading-[1.25] transition-colors duration-150 ${
                     active
-                      ? 'bg-[#262626] text-[#ffffff]'
-                      : 'border border-[#e6e6e6] bg-[#ffffff] text-[#1a1a1a] hover:border-[#1a1a1a]'
+                      ? 'bg-solid text-on-solid'
+                      : 'border border-fog bg-paper text-ink hover:border-ink'
                   }`}
                 >
                   {item}
@@ -134,18 +137,18 @@ export function QuoteBuilder({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-2">
-            <span className="text-[12px] leading-[1.2] text-[#666666]">Tu nombre</span>
+            <span className="text-[12px] leading-[1.2] text-graphite">Tu nombre</span>
             <input
               type="text"
               value={clientName}
               onChange={(event) => setClientName(event.target.value)}
               placeholder="Ej. Laura Méndez"
-              className="w-full rounded-[8px] border border-[#e6e6e6] bg-[#ffffff] px-3 py-3 text-[16px] leading-[1.25] text-[#1a1a1a] placeholder:text-[#999999] transition-colors duration-150 focus:border-[#1a1a1a] focus:outline-none"
+              className="w-full rounded-[8px] border border-field bg-paper px-3 py-3 text-[16px] leading-[1.25] text-ink placeholder:text-graphite transition-colors duration-150 focus:border-ink focus:outline-none"
             />
           </label>
 
           <label className="flex flex-col gap-2">
-            <span className="text-[12px] leading-[1.2] text-[#666666]">
+            <span className="text-[12px] leading-[1.2] text-graphite">
               Ciudad o estado
             </span>
             <input
@@ -153,13 +156,13 @@ export function QuoteBuilder({
               value={city}
               onChange={(event) => setCity(event.target.value)}
               placeholder="Ej. Guadalajara, CDMX"
-              className="w-full rounded-[8px] border border-[#e6e6e6] bg-[#ffffff] px-3 py-3 text-[16px] leading-[1.25] text-[#1a1a1a] placeholder:text-[#999999] transition-colors duration-150 focus:border-[#1a1a1a] focus:outline-none"
+              className="w-full rounded-[8px] border border-field bg-paper px-3 py-3 text-[16px] leading-[1.25] text-ink placeholder:text-graphite transition-colors duration-150 focus:border-ink focus:outline-none"
             />
           </label>
         </div>
 
         <label className="flex flex-col gap-2">
-          <span className="text-[12px] leading-[1.2] text-[#666666]">
+          <span className="text-[12px] leading-[1.2] text-graphite">
             Cantidad o fecha objetivo
           </span>
           <input
@@ -167,12 +170,12 @@ export function QuoteBuilder({
             value={quantityOrDate}
             onChange={(event) => setQuantityOrDate(event.target.value)}
             placeholder="Ej. 30 piezas / noviembre"
-            className="w-full rounded-[8px] border border-[#e6e6e6] bg-[#ffffff] px-3 py-3 text-[16px] leading-[1.25] text-[#1a1a1a] placeholder:text-[#999999] transition-colors duration-150 focus:border-[#1a1a1a] focus:outline-none"
+            className="w-full rounded-[8px] border border-field bg-paper px-3 py-3 text-[16px] leading-[1.25] text-ink placeholder:text-graphite transition-colors duration-150 focus:border-ink focus:outline-none"
           />
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className="text-[12px] leading-[1.2] text-[#666666]">
+          <span className="text-[12px] leading-[1.2] text-graphite">
             Cuéntanos brevemente tu idea
           </span>
           <textarea
@@ -180,36 +183,37 @@ export function QuoteBuilder({
             value={notes}
             onChange={(event) => setNotes(event.target.value)}
             placeholder="Describe colores, estilo, si ya cuentas con logotipo o cualquier detalle importante."
-            className="w-full resize-y rounded-[8px] border border-[#e6e6e6] bg-[#ffffff] px-3 py-3 text-[16px] leading-[1.25] text-[#1a1a1a] placeholder:text-[#999999] transition-colors duration-150 focus:border-[#1a1a1a] focus:outline-none"
+            className="w-full resize-y rounded-[8px] border border-field bg-paper px-3 py-3 text-[16px] leading-[1.25] text-ink placeholder:text-graphite transition-colors duration-150 focus:border-ink focus:outline-none"
           />
         </label>
       </div>
 
       {/* Right: Live Message Preview & Direct Send Actions */}
-      <div className="flex flex-col justify-between gap-6 rounded-[12px] bg-[#ffffff] p-6 lg:col-span-5">
+      <div data-reveal-stagger className="flex flex-col justify-between gap-6 rounded-[12px] border border-white/20 bg-fog/70 p-6 lg:col-span-5">
         <div>
-          <p className="text-[12px] leading-[1.2] text-[#999999]">
+          <p className="text-[12px] leading-[1.2] text-graphite">
             Resumen listo para enviar
           </p>
-          <p className="mt-4 whitespace-pre-line text-[16px] leading-[1.35] text-[#1a1a1a]">
+          <p className="mt-4 whitespace-pre-line text-[16px] leading-[1.25] text-ink">
             {formattedMessage}
           </p>
         </div>
 
         <div className="flex flex-col gap-3 pt-4">
-          <a
+          <GradientCta
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-[8px] bg-[#262626] px-4 py-3 text-[16px] leading-[1.25] text-[#ffffff] transition-opacity duration-150 hover:opacity-85"
+            icon={SendIcon}
+            className="w-full"
           >
             Enviar por WhatsApp
-          </a>
+          </GradientCta>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <a
               href={emailUrl}
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-[8px] border border-[#e6e6e6] bg-[#ffffff] px-4 py-3 text-[16px] leading-[1.25] text-[#1a1a1a] transition-colors duration-150 hover:border-[#1a1a1a]"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-[8px] border border-fog bg-paper px-4 py-3 text-[16px] leading-[1.25] text-ink transition-colors duration-150 hover:border-ink"
             >
               Enviar por correo
             </a>
@@ -217,8 +221,9 @@ export function QuoteBuilder({
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-[8px] border border-[#e6e6e6] bg-[#ffffff] px-4 py-3 text-[16px] leading-[1.25] text-[#1a1a1a] transition-colors duration-150 hover:border-[#1a1a1a]"
+              className="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[8px] border border-fog bg-paper px-4 py-3 text-[16px] leading-[1.25] text-ink transition-colors duration-150 hover:border-ink"
             >
+              <AnimatedIcon icon={CopyIcon} size={16} />
               {copied ? 'Copiado' : 'Copiar resumen'}
             </button>
           </div>

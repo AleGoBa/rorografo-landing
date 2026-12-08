@@ -116,7 +116,6 @@ export default function App() {
       <div id="inicio" ref={rootRef} className="min-h-screen text-ink">
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
           <InteractiveDotGrid
-            showLabel={false}
             colors={resolved === 'dark' ? PAGE_DOTS_DARK : PAGE_DOTS_LIGHT}
             {...PAGE_GRID}
             className="h-full min-h-0"
@@ -214,7 +213,7 @@ export default function App() {
               className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4"
             >
               {WORKFLOW_STEPS.map((step, index) => (
-                <li key={step.number}>
+                <li key={step.title}>
                   <div
                     data-tilt
                     onMouseEnter={(event) => tiltIn(event.currentTarget)}

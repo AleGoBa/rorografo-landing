@@ -37,7 +37,6 @@ export interface DepthCarouselProps {
   loop?: boolean;
   showControls?: boolean;
   showIndicators?: boolean;
-  onChange?: (index: number, item: { image: string; alt?: string }) => void;
   onSlideClick?: (index: number, item: { image: string; alt?: string }) => void;
   initialIndex?: number;
   className?: string;
@@ -95,7 +94,6 @@ const DepthCarousel = ({
   loop = true,
   showControls = true,
   showIndicators = true,
-  onChange,
   onSlideClick,
   initialIndex = 0,
   className = ''
@@ -114,7 +112,6 @@ const DepthCarousel = ({
   const tweenRef = useRef<gsap.core.Tween | null>(null);
   const scaleRef = useRef(1);
   const cfgRef = useRef<CarouselConfig>({} as CarouselConfig);
-  const onChangeRef = useRef(onChange);
   const onSlideClickRef = useRef(onSlideClick);
 
   const dragRef = useRef<DragState | null>(null);
@@ -124,7 +121,6 @@ const DepthCarousel = ({
 
   const [active, setActive] = useState(startIndex);
 
-  onChangeRef.current = onChange;
   onSlideClickRef.current = onSlideClick;
   cfgRef.current = {
     count,
@@ -185,14 +181,6 @@ const DepthCarousel = ({
     }
   }, []);
 
-  const notify = useCallback(
-    (idx: number) => {
-      setActive(idx);
-      onChangeRef.current?.(idx, data[idx]);
-    },
-    [data]
-  );
-
   const tweenTo = useCallback(
     (target: number, animate: boolean) => {
       tweenRef.current?.kill();
@@ -231,10 +219,10 @@ const DepthCarousel = ({
       tweenTo(posRef.current + delta, animate);
       if (idx !== focusRef.current) {
         focusRef.current = idx;
-        notify(idx);
+        setActive(idx);
       }
     },
-    [tweenTo, notify]
+    [tweenTo]
   );
 
   const navigateBy = useCallback((step: number) => setFocus(focusRef.current + step, true), [setFocus]);

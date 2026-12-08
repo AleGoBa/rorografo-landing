@@ -15,7 +15,6 @@ export interface ShowcaseProject {
 }
 
 export interface WorkflowStepItem {
-  number: string;
   title: string;
   detail: string;
 }
@@ -391,25 +390,21 @@ export const SUBLIMATION_SERVICE_CARDS: ShowcaseProject[] = [
 
 export const WORKFLOW_STEPS: WorkflowStepItem[] = [
   {
-    number: '01',
     title: 'Cuéntanos tu idea',
     detail:
       'Compártenos qué necesitas por WhatsApp o correo: servicio, cantidad aproximada y fecha objetivo.',
   },
   {
-    number: '02',
     title: 'Propuesta y cotización clara',
     detail:
       'Definimos alcance, tiempos de entrega y costo exacto antes de iniciar el proyecto.',
   },
   {
-    number: '03',
     title: 'Diseño y revisión al detalle',
     detail:
       'Trabajamos tu propuesta visual y ajustamos cada detalle hasta que quede lista para aprobar.',
   },
   {
-    number: '04',
     title: 'Entrega digital o envío',
     detail:
       'Recibe archivos finales desde cualquier lugar o tus artículos impresos y sublimados con envío nacional.',

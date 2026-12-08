@@ -22,7 +22,6 @@ export interface DotGridColors {
 }
 
 interface InteractiveDotGridProps {
-  showLabel?: boolean;
   colors?: DotGridColors;
   className?: string;
   /** Distance between dots, in px. */
@@ -36,7 +35,6 @@ interface InteractiveDotGridProps {
 }
 
 export default function InteractiveDotGrid({
-  showLabel = true,
   colors,
   className,
   spacing = DEFAULT_SPACING,
@@ -224,8 +222,6 @@ export default function InteractiveDotGrid({
   }, [spacing, radius, dotSize, dotGrow, dotRGB, highlightRGB, baseAlpha, peakAlpha]);
 
   const bg = colors?.background ?? (isDark ? '#110F0C' : '#F5F1EA');
-  const labelColor = isDark ? 'rgba(255,255,255,0.45)' : 'rgba(28,25,22,0.45)';
-  const hintColor = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(28,25,22,0.22)';
 
   return (
     <div
@@ -234,24 +230,6 @@ export default function InteractiveDotGrid({
       style={{ background: bg }}
     >
       <canvas ref={canvasRef} className="absolute inset-0" style={{ width: '100%', height: '100%' }} />
-      {showLabel && (
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
-          <span style={{ color: labelColor, fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em' }}>
-            Dot Grid
-          </span>
-          <span
-            style={{
-              color: hintColor,
-              fontSize: 11,
-              fontWeight: 600,
-              textTransform: 'uppercase',
-              letterSpacing: '0.12em',
-            }}
-          >
-            hover to illuminate
-          </span>
-        </div>
-      )}
     </div>
   );
 }
